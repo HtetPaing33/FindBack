@@ -1,0 +1,6 @@
+{
+  "name": "FindBack",
+  "description": "AI-powered campus lost-and-found with Privacy Shield and anti-fraud ownership verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

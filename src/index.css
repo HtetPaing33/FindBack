@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --background: #F7F9FA;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F5F9;
+  --border: #E2E8F0;
+  --foreground: #0F172A;
+  --muted: #475569;
+  --primary: #0F766E;
+  --primary-hover: #115E59;
+  --accent: #0F766E;
+  --ring: #0F766E;
+  --semantic-amber-bg: #FFFBEB;
+  --semantic-amber-border: #FDE68A;
+  --semantic-amber-text: #78350F;
+  --semantic-emerald-text: #065F46;
+  --semantic-slate-text: #475569;
+  --semantic-rose-bg: #FFF1F2;
+  --semantic-rose-border: #FECDD3;
+  --semantic-rose-text: #881337;
+}
+
+[data-theme="dark"],
+.dark {
+  --background: #0B1220;
+  --surface: #111A2B;
+  --surface-subtle: #172236;
+  --border: #243044;
+  --foreground: #E6EDF7;
+  --muted: #A8B3C5;
+  --primary: #0F766E;
+  --primary-hover: #0D645D;
+  --accent: #2DD4BF;
+  --ring: #2DD4BF;
+  --semantic-amber-bg: rgba(120, 53, 15, 0.28);
+  --semantic-amber-border: rgba(245, 158, 11, 0.38);
+  --semantic-amber-text: #FDE68A;
+  --semantic-emerald-text: #6EE7B7;
+  --semantic-slate-text: #CBD5E1;
+  --semantic-rose-bg: rgba(136, 19, 55, 0.32);
+  --semantic-rose-border: rgba(244, 63, 94, 0.42);
+  --semantic-rose-text: #FECDD3;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    scroll-behavior: smooth;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
